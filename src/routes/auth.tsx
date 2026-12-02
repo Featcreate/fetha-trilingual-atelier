@@ -134,7 +134,22 @@ function AuthPage() {
   const submit = mode === "signup" ? a.signUp : mode === "forgot" ? a.sendReset : a.signIn;
 
   return (
-    <AuthShell lang={lang} setLang={setLang} title={title}>
+    <AuthShell
+      lang={lang}
+      setLang={setLang}
+      title={title}
+      topContent={
+        mode === "signin" ? (
+          <Link
+            to="/auth"
+            search={{ mode: "signup", redirect: search.redirect }}
+            className="block w-full rounded-xl border-2 border-coral bg-coral/10 px-4 py-3 text-center text-lg font-extrabold text-coral shadow-sm transition-colors hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+          >
+            {a.signUp}
+          </Link>
+        ) : undefined
+      }
+    >
       <form key={mode} onSubmit={onSubmit} noValidate className="space-y-4">
         {mode === "signup" && (
           <>
@@ -203,23 +218,11 @@ function AuthPage() {
 
       <div className="mt-6 space-y-2 text-center text-sm">
         {mode === "signin" && (
-          <>
-            <p>
-              <Link to="/auth" search={{ mode: "forgot" }} className="text-coral hover:underline">
-                {a.forgot}
-              </Link>
-            </p>
-            <p>
-              {a.noAccount}{" "}
-              <Link
-                to="/auth"
-                search={{ mode: "signup", redirect: search.redirect }}
-                className="font-semibold text-coral hover:underline"
-              >
-                {a.signUp}
-              </Link>
-            </p>
-          </>
+          <p>
+            <Link to="/auth" search={{ mode: "forgot" }} className="text-coral hover:underline">
+              {a.forgot}
+            </Link>
+          </p>
         )}
         {mode !== "signin" && (
           <p>

@@ -36,12 +36,14 @@ export function AuthShell({
   title,
   children,
   wide = false,
+  topContent,
 }: {
   lang: Lang;
   setLang: (l: Lang) => void;
   title: ReactNode;
   children: ReactNode;
   wide?: boolean;
+  topContent?: ReactNode;
 }) {
   return (
     <div className="min-h-screen bg-cream-light">
@@ -57,6 +59,7 @@ export function AuthShell({
         <div
           className={`mx-auto ${wide ? "max-w-2xl" : "max-w-md"} rounded-2xl border border-border bg-card p-6 shadow-soft md:p-8`}
         >
+          {topContent && <div className="mb-5">{topContent}</div>}
           <h1 className="text-2xl font-bold">{title}</h1>
           <div className="mt-6">{children}</div>
         </div>

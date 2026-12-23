@@ -442,7 +442,7 @@ export const dict = {
     welcomeText: "مساحتك لاكتشاف المنتجات الرقمية ومشاركتها.",
     welcomeSignUp: "إنشاء حساب",
     signupFree: "التسجيل مجاني",
-    alreadyMember: "لديك حساب بالفعل؟"
+    alreadyMember: "لديك حساب بالفعل؟",
     heroCta: "شاهد المعاينة",
     showcaseTitle: "معاينة المنتجات القادمة",
     showcaseNote: "معاينة بصرية فقط — المنتجات غير متاحة بعد.",
@@ -844,7 +844,7 @@ export const dict = {
     welcomeText: "Your space to discover and share digital products.",
     welcomeSignUp: "Create an account",
     signupFree: "Free registration",
-    alreadyMember: "Already a member?"
+    alreadyMember: "Already a member?",
     heroCta: "See the preview",
     showcaseTitle: "Preview of upcoming products",
     showcaseNote: "Visual preview only — products are not available yet.",

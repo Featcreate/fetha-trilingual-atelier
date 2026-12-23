@@ -109,16 +109,18 @@ export function SubmitButton({
   busy,
   label,
   busyLabel,
+  className,
 }: {
   busy: boolean;
   label: string;
   busyLabel: string;
+  className?: string;
 }) {
   return (
     <button
       type="submit"
       disabled={busy}
-      className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-soft transition-opacity disabled:opacity-60"
+      className={className ?? "w-full rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-soft transition-opacity disabled:opacity-60"}
     >
       {busy ? busyLabel : label}
     </button>

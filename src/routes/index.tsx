@@ -300,7 +300,7 @@ function Index() {
                   <Link
                     to="/auth"
                     search={{ mode: "signup" }}
-                    className="inline-flex min-h-[5rem] w-full items-center justify-center rounded-full bg-[#687442] px-6 py-4 text-[1.7rem] font-extrabold text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-[5rem] w-full max-w-md items-center justify-center rounded-full bg-[#687442] px-6 py-4 text-[1.7rem] font-extrabold text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
                   >
                     {t.welcomeSignUp}
                   </Link>

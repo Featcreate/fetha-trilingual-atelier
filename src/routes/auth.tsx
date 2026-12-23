@@ -143,7 +143,7 @@ function AuthPage() {
           <Link
             to="/auth"
             search={{ mode: "signup", redirect: search.redirect }}
-            className="block w-full rounded-xl border-2 border-coral bg-coral/10 px-4 py-3 text-center text-lg font-extrabold text-coral shadow-sm transition-colors hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+            className="block w-full rounded-xl border-2 border-[#687442] bg-[#687442] px-4 py-3.5 text-center text-xl font-extrabold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
           >
             {a.signUp}
           </Link>
@@ -213,7 +213,7 @@ function AuthPage() {
             {notice}
           </p>
         )}
-        <SubmitButton busy={busy} label={submit} busyLabel={a.loading} />
+        <SubmitButton busy={busy} label={submit} busyLabel={a.loading} className={mode === "signup" ? "min-h-[4.5rem] w-full rounded-full bg-[#687442] px-6 py-3 text-[1.5rem] font-extrabold text-white shadow-soft transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2 disabled:opacity-60" : undefined} />
       </form>
 
       <div className="mt-6 space-y-2 text-center text-sm">
@@ -230,7 +230,7 @@ function AuthPage() {
             <Link
               to="/auth"
               search={{ mode: "signin", redirect: search.redirect }}
-              className="font-semibold text-coral hover:underline"
+              className={mode === "signup" ? "text-base font-extrabold text-coral hover:underline" : "font-semibold text-coral hover:underline"}
             >
               {a.signIn}
             </Link>

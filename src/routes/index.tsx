@@ -56,13 +56,13 @@ function Index() {
   };
 
   const myStoreQuery = useQuery({
-    queryKey: ["homepage-my-store", session?.user.id],
-    enabled: !!session?.user.id,
+    queryKey: ["homepage-official-store"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("stores")
         .select("id,name,slug,banner_path")
-        .eq("owner_id", session!.user.id)
+        .eq("slug", "feata-create")
+        .eq("status", "active")
         .maybeSingle();
       if (error) throw error;
       return data;
@@ -287,27 +287,32 @@ function Index() {
               ))}
             </nav>
           )}
-          <div dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-7 text-start md:py-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
-              {t.heroKicker}
-            </p>
-            <h1 className="mt-3 text-3xl font-extrabold leading-tight lg:text-5xl">
-              {t.heroTitle}
-            </h1>
-            <p className="mt-4 max-w-3xl text-muted-foreground lg:mt-5 lg:text-lg">{t.heroText}</p>
-            <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
-              <Link
-                to="/catalog"
-                className="inline-flex rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-soft transition-transform hover:-translate-y-0.5"
-              >
-                {t.marketplace.viewCatalog}
-              </Link>
-              <Link
-                to="/seller"
-                className="inline-flex rounded-full border-2 border-petrol px-6 py-3 font-semibold text-petrol transition-colors hover:bg-petrol hover:text-cream"
-              >
-                {t.marketplace.startSelling}
-              </Link>
+          <div dir={lang === "ar" ? "rtl" : "ltr"} className="px-4 py-6 text-center md:py-8">
+            <div className="mx-auto w-full max-w-xl rounded-[1.75rem] border border-[#e4e4e4] bg-white px-5 py-5 sm:px-7 sm:py-6">
+              <h1 className="text-[1.65rem] font-extrabold leading-[1.15] text-[#687442] sm:text-[2rem]">
+                {t.welcomeTitle}
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-[1.1rem] leading-[1.3] text-black sm:text-[1.25rem]">
+                {t.welcomeText}
+              </p>
+              {!session && (
+                <div className="mt-5 flex flex-col items-center gap-0">
+                  <Link
+                    to="/auth"
+                    search={{ mode: "signup" }}
+                    className="inline-flex min-h-[3.8rem] w-full max-w-sm items-center justify-center rounded-full bg-[#687442] px-5 py-3 text-[1.35rem] font-extrabold leading-tight text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                  >
+                    {t.welcomeSignUp}
+                  </Link>
+                  <p className="mt-4 text-base leading-tight text-[#666666]">{t.signupFree}</p>
+                  <p className="mt-5 text-base leading-tight text-black">
+                    {t.alreadyMember}{" "}
+                    <Link to="/auth" className="font-extrabold text-coral hover:underline">
+                      {t.auth.signIn}
+                    </Link>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -367,11 +372,7 @@ function Index() {
                 </Link>
               )}
             </div>
-            {!session ? (
-              <p className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
-                {t.marketplace.signInForMyStore}
-              </p>
-            ) : myStoreQuery.isPending ? (
+            {myStoreQuery.isPending ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 {t.marketplace.loading}
               </p>
@@ -380,15 +381,9 @@ function Index() {
                 {t.marketplace.error}
               </p>
             ) : !myStoreQuery.data ? (
-              <div className="rounded-xl border border-border bg-card p-5 text-center">
-                <p className="text-sm text-muted-foreground">{t.marketplace.noStore}</p>
-                <Link
-                  to="/seller"
-                  className="mt-3 inline-flex rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground"
-                >
-                  {t.marketplace.createStore}
-                </Link>
-              </div>
+              <p className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
+                {t.marketplace.noStore}
+              </p>
             ) : myStoreProductsQuery.isPending ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 {t.marketplace.loading}

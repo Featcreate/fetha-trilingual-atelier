@@ -287,29 +287,33 @@ function Index() {
               ))}
             </nav>
           )}
-          <div dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-9 text-center md:py-12">
-            <h1 className="text-3xl font-extrabold leading-tight text-petrol lg:text-5xl">
-              {t.welcomeTitle}
-            </h1>
-            <p className="mx-auto mt-4 max-w-3xl text-muted-foreground lg:text-lg">{t.welcomeText}</p>
-            {!session && (
-              <div className="mt-7 flex flex-col items-center gap-3">
-                <Link
-                  to="/auth"
-                  search={{ mode: "signup" }}
-                  className="inline-flex min-h-14 w-full max-w-sm items-center justify-center rounded-full bg-[#687442] px-8 py-4 text-lg font-extrabold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
-                >
-                  {t.welcomeSignUp}
-                </Link>
-                <p className="text-sm font-medium text-muted-foreground">{t.signupFree}</p>
-                <p className="mt-2 text-sm text-foreground">
-                  {t.alreadyMember}{" "}
-                  <Link to="/auth" className="font-bold text-[#687442] underline-offset-4 hover:underline">
-                    {t.auth.signIn}
+          <div dir={lang === "ar" ? "rtl" : "ltr"} className="px-4 py-9 text-center md:py-12">
+            <div className="mx-auto w-full max-w-2xl rounded-[2rem] border border-[#e4e4e4] bg-white px-6 py-7 sm:px-8 sm:py-8">
+              <h1 className="text-[2rem] font-extrabold leading-[1.25] text-[#687442] sm:text-[2.35rem]">
+                {t.welcomeTitle}
+              </h1>
+              <p className="mx-auto mt-8 max-w-xl text-[1.35rem] leading-[1.5] text-black sm:text-[1.5rem]">
+                {t.welcomeText}
+              </p>
+              {!session && (
+                <div className="mt-8 flex flex-col items-center gap-0">
+                  <Link
+                    to="/auth"
+                    search={{ mode: "signup" }}
+                    className="inline-flex min-h-[5rem] w-full items-center justify-center rounded-full bg-[#687442] px-6 py-4 text-[1.7rem] font-extrabold text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                  >
+                    {t.welcomeSignUp}
                   </Link>
-                </p>
-              </div>
-            )}
+                  <p className="mt-6 text-xl text-[#666666]">{t.signupFree}</p>
+                  <p className="mt-8 text-xl text-black">
+                    {t.alreadyMember}{" "}
+                    <Link to="/auth" className="font-extrabold text-black hover:underline">
+                      {t.auth.signIn}
+                    </Link>
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </section>
 

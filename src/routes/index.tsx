@@ -287,27 +287,27 @@ function Index() {
               ))}
             </nav>
           )}
-          <div dir={lang === "ar" ? "rtl" : "ltr"} className="px-4 py-9 text-center md:py-12">
-            <div className="mx-auto w-full max-w-2xl rounded-[2rem] border border-[#e4e4e4] bg-white px-6 py-7 sm:px-8 sm:py-8">
-              <h1 className="text-[2rem] font-extrabold leading-[1.25] text-[#687442] sm:text-[2.35rem]">
+          <div dir={lang === "ar" ? "rtl" : "ltr"} className="px-4 py-6 text-center md:py-8">
+            <div className="mx-auto w-full max-w-xl rounded-[1.75rem] border border-[#e4e4e4] bg-white px-5 py-5 sm:px-7 sm:py-6">
+              <h1 className="text-[1.65rem] font-extrabold leading-[1.15] text-[#687442] sm:text-[2rem]">
                 {t.welcomeTitle}
               </h1>
-              <p className="mx-auto mt-8 max-w-xl text-[1.35rem] leading-[1.5] text-black sm:text-[1.5rem]">
+              <p className="mx-auto mt-5 max-w-xl text-[1.1rem] leading-[1.3] text-black sm:text-[1.25rem]">
                 {t.welcomeText}
               </p>
               {!session && (
-                <div className="mt-8 flex flex-col items-center gap-0">
+                <div className="mt-5 flex flex-col items-center gap-0">
                   <Link
                     to="/auth"
                     search={{ mode: "signup" }}
-                    className="inline-flex min-h-[5rem] w-full max-w-md items-center justify-center rounded-full bg-[#687442] px-6 py-4 text-[1.7rem] font-extrabold text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-[3.8rem] w-full max-w-sm items-center justify-center rounded-full bg-[#687442] px-5 py-3 text-[1.35rem] font-extrabold leading-tight text-white transition-colors hover:bg-[#566236] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
                   >
                     {t.welcomeSignUp}
                   </Link>
-                  <p className="mt-6 text-xl text-[#666666]">{t.signupFree}</p>
-                  <p className="mt-8 text-xl text-black">
+                  <p className="mt-4 text-base leading-tight text-[#666666]">{t.signupFree}</p>
+                  <p className="mt-5 text-base leading-tight text-black">
                     {t.alreadyMember}{" "}
-                    <Link to="/auth" className="font-extrabold text-black hover:underline">
+                    <Link to="/auth" className="font-extrabold text-coral hover:underline">
                       {t.auth.signIn}
                     </Link>
                   </p>

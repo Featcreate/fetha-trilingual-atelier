@@ -287,37 +287,29 @@ function Index() {
               ))}
             </nav>
           )}
-          <div dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-7 text-start md:py-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
-              {t.heroKicker}
-            </p>
-            <h1 className="mt-3 text-3xl font-extrabold leading-tight lg:text-5xl">
-              {t.heroTitle}
+          <div dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-9 text-center md:py-12">
+            <h1 className="text-3xl font-extrabold leading-tight text-petrol lg:text-5xl">
+              {t.welcomeTitle}
             </h1>
-            <p className="mt-4 max-w-3xl text-muted-foreground lg:mt-5 lg:text-lg">{t.heroText}</p>
-            <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
-              {!session && (
+            <p className="mx-auto mt-4 max-w-3xl text-muted-foreground lg:text-lg">{t.welcomeText}</p>
+            {!session && (
+              <div className="mt-7 flex flex-col items-center gap-3">
                 <Link
                   to="/auth"
                   search={{ mode: "signup" }}
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#687442] px-7 py-3 font-bold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                  className="inline-flex min-h-14 w-full max-w-sm items-center justify-center rounded-full bg-[#687442] px-8 py-4 text-lg font-extrabold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
                 >
-                  {t.auth.signUp}
+                  {t.welcomeSignUp}
                 </Link>
-              )}
-              <Link
-                to="/catalog"
-                className="inline-flex rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-soft transition-transform hover:-translate-y-0.5"
-              >
-                {t.marketplace.viewCatalog}
-              </Link>
-              <Link
-                to="/seller"
-                className="inline-flex rounded-full border-2 border-petrol px-6 py-3 font-semibold text-petrol transition-colors hover:bg-petrol hover:text-cream"
-              >
-                {t.marketplace.startSelling}
-              </Link>
-            </div>
+                <p className="text-sm font-medium text-muted-foreground">{t.signupFree}</p>
+                <p className="mt-2 text-sm text-foreground">
+                  {t.alreadyMember}{" "}
+                  <Link to="/auth" className="font-bold text-[#687442] underline-offset-4 hover:underline">
+                    {t.auth.signIn}
+                  </Link>
+                </p>
+              </div>
+            )}
           </div>
         </section>
 

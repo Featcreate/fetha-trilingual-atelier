@@ -143,7 +143,7 @@ function AuthPage() {
           <Link
             to="/auth"
             search={{ mode: "signup", redirect: search.redirect }}
-            className="block w-full rounded-xl border-2 border-coral bg-coral/10 px-4 py-3 text-center text-lg font-extrabold text-coral shadow-sm transition-colors hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+            className="block w-full rounded-xl border-2 border-[#687442] bg-[#687442] px-4 py-3.5 text-center text-xl font-extrabold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
           >
             {a.signUp}
           </Link>

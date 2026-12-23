@@ -296,6 +296,15 @@ function Index() {
             </h1>
             <p className="mt-4 max-w-3xl text-muted-foreground lg:mt-5 lg:text-lg">{t.heroText}</p>
             <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+              {!session && (
+                <Link
+                  to="/auth"
+                  search={{ mode: "signup" }}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#687442] px-7 py-3 font-bold text-white shadow-lg shadow-[#687442]/25 ring-1 ring-[#687442]/20 transition-all hover:-translate-y-0.5 hover:bg-[#566236] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#687442] focus-visible:ring-offset-2"
+                >
+                  {t.auth.signUp}
+                </Link>
+              )}
               <Link
                 to="/catalog"
                 className="inline-flex rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-soft transition-transform hover:-translate-y-0.5"
